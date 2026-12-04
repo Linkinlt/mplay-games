@@ -24,3 +24,8 @@ Chỉ đưa vào đây game **được phép chia sẻ miễn phí** (game homeb
 ```
 
 `system` là: `nes`, `snes`, `md` (Mega Drive), `psx` (PS1)...
+
+## Thông báo & hướng dẫn
+
+Mục "Thông báo & hướng dẫn" trong app đọc file `news.json`. Sửa file này trên GitHub là app cập nhật, không cần ra bản mới.
+Mỗi mục gồm `title` (tiêu đề), `date` (ngày, có thể để trống) và `body` (nội dung, xuống dòng bằng `\n`). Mục đầu danh sách hiện trên cùng.

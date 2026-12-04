@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "title": "Chào mừng đến với Mplay",
+      "date": "04/12/2026",
+      "body": "Mplay là app chơi game điện tử băng (NES), SNES, Sega Mega Drive, PS1… cho TV, máy chiếu và điện thoại, dùng tay cầm Bluetooth hoặc phím ảo."
+    },
+    {
+      "title": "Cách thêm game",
+      "date": "",
+      "body": "• Chép game vào máy (bộ nhớ trong, USB hoặc thẻ nhớ), thư mục nào cũng được. Mở Mplay là game tự hiện ra.\n• Lần đầu mở app, bấm cho phép \"Quản lý tất cả tệp\" để Mplay tìm được game.\n• Vào \"Kho game\" để tải game miễn phí.\n• Vào \"Tìm game trên web\" để mở trang web và tải game; file tải về tự vào danh sách game."
+    },
+    {
+      "title": "Menu trong game và cài nút",
+      "date": "",
+      "body": "• Bấm L3 + R3 (nhấn đồng thời hai cần analog) để mở menu: lưu / tải game, thoát, cài đặt.\n• \"Cài nút tay cầm\": chọn nút bên phải, bấm OK, rồi bấm nút muốn dùng trên tay cầm. Có Auto A / Auto B (bấm liên tục) cho NES, SNES, Mega Drive.\n• Có thể cài sẵn từ Cài đặt → Cài nút từng máy."
+    },
+    {
+      "title": "Xoá game, bộ nhớ",
+      "date": "",
+      "body": "• Giữ nút OK trên một game → \"Xoá game\" để xoá khỏi máy.\n• Game PS1 rất nặng (vài trăm MB mỗi game). Kho game và trang web đều báo dung lượng còn trống trước khi tải."
+    },
+    {
+      "title": "Game PS1 và BIOS",
+      "date": "",
+      "body": "• Phần lớn game PS1 chơi được ngay.\n• Một số game cần file BIOS của máy PS1 thật (ví dụ SCPH1001.BIN). Nếu bạn có file này, chép vào máy ở thư mục nào cũng được, Mplay tự nhận. Đừng xoá file sau khi chép.\n• Game giật: vào Cài đặt, tắt \"Chế độ HD\". Trong game PS1 bấm L3 + R3 → Cài đặt → bật \"Biên dịch động (nhanh)\" (bản mới đã bật sẵn). Bật \"Hiện FPS\" để xem tốc độ, đủ là khoảng 60."
+    },
+    {
+      "title": "Chơi online (sắp có)",
+      "date": "",
+      "body": "Mplay đang làm chế độ chơi 2 người qua mạng, bắt đầu với game NES. Hướng dẫn sẽ được cập nhật tại đây khi sẵn sàng."
+    }
+  ]
+}
