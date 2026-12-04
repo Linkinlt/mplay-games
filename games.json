@@ -1,3 +1,37 @@
 {
-  "games": []
+  "games": [
+    {
+      "id": "nova-the-squirrel",
+      "name": "Nova the Squirrel",
+      "system": "nes",
+      "file": "nova.nes",
+      "url": "https://github.com/NovaSquirrel/NovaTheSquirrel/releases/download/v1.0.6a/nova.nes",
+      "size": 262160,
+      "author": "NovaSquirrel",
+      "license": "GPL-3.0 (mã nguồn: github.com/NovaSquirrel/NovaTheSquirrel)",
+      "description": "Game đi cảnh: sóc Nova phiêu lưu qua nhiều màn, có thể học kỹ năng của quái."
+    },
+    {
+      "id": "thwaite",
+      "name": "Thwaite",
+      "system": "nes",
+      "file": "thwaite.nes",
+      "url": "https://github.com/pinobatch/thwaite-nes/releases/download/v0.04/thwaite.nes",
+      "size": 24592,
+      "author": "Damian Yerrick (pinobatch)",
+      "license": "GPL-3.0 (mã nguồn: github.com/pinobatch/thwaite-nes)",
+      "description": "Bắn tên lửa bảo vệ các ngôi nhà, chơi 1 hoặc 2 người."
+    },
+    {
+      "id": "concentration-room",
+      "name": "Concentration Room",
+      "system": "nes",
+      "file": "croom.nes",
+      "url": "https://github.com/pinobatch/croom-nes/releases/download/v0.02a/croom.nes",
+      "size": 24592,
+      "author": "Damian Yerrick (pinobatch)",
+      "license": "GPL-3.0 (mã nguồn: github.com/pinobatch/croom-nes)",
+      "description": "Lật thẻ tìm cặp giống nhau, luyện trí nhớ, chơi 1 hoặc 2 người."
+    }
+  ]
 }
