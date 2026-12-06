@@ -128,6 +128,7 @@ async def handle(reader, writer):
             room = candidate
             player = 2
             room.players[2] = writer
+            room.guest_name = str(hello.get("name", ""))[:40]
             write_json(writer, {"ok": True, "room": room.code, "player": 2, "game": room.game})
             await writer.drain()
             log.info("%s joined room %s", peer, room.code)
@@ -137,7 +138,8 @@ async def handle(reader, writer):
             return
 
         other = room.players[2 if player == 1 else 1]
-        write_json(writer, {"op": "start"})
+        peer_name = getattr(room, "guest_name", "") if player == 1 else room.host_name
+        write_json(writer, {"op": "start", "peer": peer_name})
         await writer.drain()
         await relay(reader, other)
     except (asyncio.IncompleteReadError, ConnectionError, asyncio.TimeoutError, ValueError, json.JSONDecodeError):
