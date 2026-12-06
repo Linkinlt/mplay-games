@@ -19,6 +19,9 @@ ExecStart=/usr/bin/python3 /opt/mplay/mplay_relay.py --port 7777
 Restart=always
 RestartSec=3
 User=nobody
+StateDirectory=mplay
+Environment=MPLAY_STATS_DIR=/var/lib/mplay
+Environment=TZ=Asia/Ho_Chi_Minh
 
 [Install]
 WantedBy=multi-user.target
@@ -58,4 +61,5 @@ echo
 echo "================ XONG ================"
 systemctl is-active mplay-relay >/dev/null && echo "Máy chủ chơi online: ĐANG CHẠY  ->  $IP (cổng 7777)" || echo "Máy chủ chơi online: LỖI"
 systemctl is-active nginx >/dev/null && echo "Link tải file:       http://$IP/files/" || echo "Nginx: LỖI"
+echo "Xem may da cai Mplay:  cat /var/lib/mplay/thiet-bi.txt"
 echo "======================================"
