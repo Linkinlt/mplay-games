@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tuyệt Chiêu Sân Cỏ · Mplay</title>
+<link rel="stylesheet" href="../common/mplay.css">
+<style>
+  body { background: #0b1a12 url(img/bg_stadium.jpg) center/cover no-repeat; }
+  .menu { background: rgba(6, 16, 10, .72); }
+  #hub, #squad, #tactics, #market, #tables, #fixtures, #cup, #news, #finance, #honours, #slots, #newc, #prematch, #post, #friendly { background: rgba(8, 14, 24, .82) url(img/bg_office.jpg) center/cover no-repeat; background-blend-mode: multiply; }
+  #train, #arena { background: rgba(6, 20, 10, .78) url(img/bg_train.jpg) center/cover no-repeat; background-blend-mode: multiply; }
+  #home { background: rgba(0,0,0,.35) url(img/cover.jpg) center/cover no-repeat; background-blend-mode: multiply; }
+  .menu h1 { text-shadow: 0 3px 10px #000; }
+  .menu h2 { margin: 0; font-size: 24px; }
+  .homeBtns { display: flex; flex-direction: column; align-items: center; }
+  .homeBtns .btn { margin: 5px; }
+  .wide { width: 100%; max-width: 1100px; }
+  .cols { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .cols > * { margin: 6px; }
+  .card2 { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 12px 16px; }
+  small { display: block; color: #b9c8d8; font-size: 13px; font-weight: 400; }
+  .hot { color: #7dff9a; font-weight: 700; } .cold { color: #ff9d8a; }
+  .badge { display: inline-block; min-width: 34px; height: 24px; line-height: 20px; border-radius: 6px; border: 2px solid; font-size: 11px; font-weight: 800; text-align: center; vertical-align: middle; padding: 0 3px; }
+  .badge.big { min-width: 50px; height: 36px; line-height: 32px; font-size: 14px; border-radius: 9px; }
+  /* slots, clubs */
+  .slot { display: flex; align-items: center; text-align: left; width: 460px; max-width: 92vw; }
+  .slot .badge { margin-right: 14px; }
+  #ncClubs { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1100px; }
+  .club { min-width: 0; width: 200px; margin: 5px; padding: 10px; display: flex; flex-direction: column; align-items: center; }
+  .club b { margin-top: 5px; font-size: 15px; }
+  .cfaces { display: flex; justify-content: center; margin-bottom: 8px; }
+  .cface { width: 54px; height: 54px; border-radius: 50%; margin: 3px; opacity: .45; object-fit: cover; }
+  .cface.sel { opacity: 1; box-shadow: 0 0 0 3px #ffd54a; }
+  /* hub */
+  #hubTop { display: flex; align-items: center; background: rgba(0,0,0,.5); border-radius: 14px; padding: 8px 14px; }
+  #hubTop > * { margin: 0 8px; }
+  #hubTop b { font-size: 20px; }
+  .money { text-align: center; } .money b { color: #ffd54a; font-size: 18px !important; }
+  .coachimg { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd54a; }
+  #hubNext { text-align: center; min-width: 380px; width: 100%; box-sizing: border-box; margin: 0; cursor: pointer; }
+  #hubNext b { font-size: 19px; }
+  .vsline { font-size: 18px; margin: 6px 0; } .vsline i { color: #ffd54a; margin: 0 6px; }
+  #hubTips { max-width: 360px; font-size: 14px; line-height: 1.5; }
+  #hubTips .ttl, .ttl { color: #ffd54a; font-weight: 700; margin: 4px 0 2px; }
+  .grid { display: grid; grid-template-columns: repeat(3, auto); }
+  .grid .btn { min-width: 168px; margin: 4px; padding: 11px 10px; font-size: 16px; }
+  /* player rows */
+  .prow { display: flex; align-items: center; text-align: left; padding: 6px 10px; min-width: 0; width: 420px; max-width: 94vw; margin: 3px 0; }
+  .prow .face { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 10px; background: #fff; }
+  .prow .pi { flex: 1; min-width: 0; overflow: hidden; }
+  .prow .pi b { font-size: 15px; white-space: nowrap; }
+  .prow .ov { font-size: 20px; font-weight: 800; color: #ffd54a; min-width: 34px; text-align: right; }
+  .prow .ov.bad { color: #ff8a65; }
+  .prow .slot { width: 34px; min-width: 34px; font-size: 12px; font-weight: 800; color: #9be7ff; display: inline; }
+  .prow.pick { border-color: #ffd54a; background: rgba(255,213,74,.25); }
+  .btn.focus small { color: #444; }
+  .fm { font-weight: 800; margin: 0 6px; } .f2, .f1 { color: #4cd964; } .f0 { color: #aaa; } .f-1, .f-2 { color: #ff6b5b; }
+  .btn.focus .f0 { color: #666; }
+  .plist { display: flex; flex-direction: column; align-items: center; max-height: 64vh; overflow-y: auto; padding: 4px 8px; }
+  #sqWrap { display: flex; align-items: flex-start; justify-content: center; }
+  #sqWrap > div { margin: 0 6px; }
+  #sqHint { color: #b9c8d8; font-size: 14px; text-align: center; }
+  .sel { border-color: #ffd54a !important; box-shadow: inset 0 0 0 2px #ffd54a; }
+  /* player info */
+  .pinfo { display: flex; align-items: flex-start; text-align: left; font-size: 14px; line-height: 1.5; }
+  .bigface { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; margin-right: 12px; background: #fff; }
+  .pers { font-size: 13px; color: #ffe08a; margin: 6px 0; text-align: left; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 3px 14px; margin-top: 6px; text-align: left; }
+  .st { display: flex; align-items: center; font-size: 13px; }
+  .st span { width: 86px; } .st em { width: 90px; height: 8px; border-radius: 4px; margin-right: 6px; background: rgba(255,255,255,.12); overflow: hidden; } .st em i { display: block; height: 100%; }
+  .st b { font-size: 13px; }
+  /* tactics */
+  .styles { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; }
+  .sty { width: 300px; min-width: 0; margin: 4px; text-align: left; }
+  .srow { display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+  .srow span { width: 190px; text-align: right; margin-right: 10px; }
+  .srow .btn { margin: 0 4px; width: 120px; }
+  /* tables */
+  table.tab { border-collapse: collapse; font-size: 14px; background: rgba(0,0,0,.45); border-radius: 10px; }
+  table.tab th { color: #ffd54a; padding: 4px 7px; text-align: left; }
+  table.tab td { padding: 3px 7px; border-top: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+  table.tab tr.me td { background: rgba(255,213,74,.25); font-weight: 700; }
+  table.tab tr.up td:first-child { box-shadow: inset 4px 0 #4cd964; }
+  table.tab tr.po td:first-child { box-shadow: inset 4px 0 #4aa8ff; }
+  table.tab tr.down td:first-child { box-shadow: inset 4px 0 #ff5b4a; }
+  .scroll { max-height: 70vh; overflow-y: auto; }
+  .fr { display: inline-block; min-width: 18px; padding: 0 4px; margin: 0 1px; border-radius: 4px; font-style: normal; font-size: 12px; font-weight: 800; text-align: center; }
+  .fr.W { background: #2e9e4a; } .fr.D { background: #777; } .fr.L { background: #c0392b; }
+  .tie { background: rgba(0,0,0,.4); border-radius: 8px; padding: 4px 10px; margin: 3px; font-size: 14px; }
+  .tie.me { background: rgba(255,213,74,.3); }
+  #cupBody { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1100px; }
+  #cupBody p { width: 100%; text-align: center; }
+  .nw { background: rgba(0,0,0,.4); border-radius: 8px; padding: 6px 12px; margin: 3px; max-width: 760px; font-size: 15px; }
+  .fin { display: flex; justify-content: center; } .fin > div { text-align: center; margin: 0 16px; } .fin b { color: #ffd54a; font-size: 22px; }
+  #finBody p { max-width: 700px; text-align: center; font-size: 14px; color: #cfd8e3; }
+  .tro { display: flex; align-items: center; font-size: 18px; margin: 3px; } .tro img { width: 48px; height: 48px; object-fit: contain; margin-right: 10px; }
+  /* pre / post match */
+  #pmTeams { display: flex; align-items: flex-start; justify-content: center; }
+  .pmside { background: rgba(0,0,0,.45); border-radius: 14px; padding: 10px 14px; width: 320px; text-align: center; }
+  .pmside b { display: block; font-size: 18px; margin-top: 4px; }
+  .pmvs { font-size: 30px; font-weight: 900; color: #ffd54a; margin: 40px 14px 0; }
+  .ln { display: flex; font-size: 13px; text-align: left; line-height: 1.5; } .ln span { width: 34px; color: #9be7ff; font-weight: 700; } .ln i { margin-left: auto; font-style: normal; font-weight: 800; } .ln em { width: 42px; text-align: right; font-style: normal; color: #b9c8d8; }
+  #pmTips { font-size: 14px; max-width: 700px; text-align: center; color: #ffe08a; }
+  .score { display: flex; align-items: center; justify-content: center; } .score b { font-size: 52px; margin: 0 22px; }
+  .pen { text-align: center; color: #ffd54a; }
+  .scorers { display: flex; justify-content: center; font-size: 14px; } .scorers > div { width: 280px; text-align: center; line-height: 1.6; }
+  .mstats { text-align: center; color: #cfd8e3; font-size: 14px; } .motm { text-align: center; font-size: 17px; color: #ffd54a; }
+  .rates { display: flex; justify-content: center; align-items: flex-start; } .rates .pmside { margin: 6px; width: 300px; } .rates .ln { font-size: 12px; line-height: 1.35; }
+  .frs { background: rgba(0,0,0,.45); border-radius: 14px; padding: 12px; width: 260px; text-align: center; }
+  .frs b { display: block; font-size: 18px; margin: 6px 0 2px; }
+  #frBody { display: flex; align-items: flex-start; justify-content: center; }
+  /* match */
+  #match { background: #0d3d1c; }
+  #pitch { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #mHud { position: absolute; top: 8px; left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: flex; align-items: center; background: rgba(0,0,0,.62); border-radius: 12px; padding: 4px 12px; font-size: 18px; z-index: 3; pointer-events: none; white-space: nowrap; }
+  #mHud > * { margin: 0 5px; } #mHud b { font-size: 22px; }
+  #mHud .tm { border-bottom: 4px solid; font-weight: 800; padding: 0 3px; } #mHud .clk { color: #ffd54a; font-weight: 800; } #mHud .md { font-size: 14px; }
+  #mPlayer { position: absolute; left: 10px; top: 8px; display: none; align-items: center; background: rgba(0,0,0,.6); border-radius: 12px; padding: 4px 10px 4px 4px; z-index: 3; pointer-events: none; font-size: 14px; }
+  #mPlayer img { width: 38px; height: 38px; border-radius: 50%; margin-right: 8px; background: #fff; }
+  .bar { width: 120px; height: 7px; background: rgba(255,255,255,.2); border-radius: 4px; overflow: hidden; margin-top: 3px; }
+  .bar i { display: block; height: 100%; background: #4cd964; }
+  #mMsg { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-size: 20px; font-weight: 800; text-shadow: 0 2px 6px #000; z-index: 3; pointer-events: none; }
+  #radar { position: absolute; right: 10px; top: 8px; width: 150px; height: 97px; border: 2px solid rgba(255,255,255,.5); border-radius: 6px; z-index: 3; pointer-events: none; }
+  #mOverlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,.55); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 6; overflow-y: auto; }
+  #mOverlay > * { flex-shrink: 0; }
+  .dhead { font-size: 26px; font-weight: 900; color: #ffd54a; margin: 6px 0; text-shadow: 0 2px 8px #000; }
+  .dcards { display: flex; align-items: center; }
+  .dcard { display: flex; align-items: center; background: rgba(10,20,40,.92); border: 2px solid rgba(255,255,255,.2); border-radius: 14px; padding: 8px 12px; min-width: 250px; text-align: left; }
+  .dcard img { width: 64px; height: 64px; border-radius: 10px; margin-right: 10px; background: #fff; object-fit: cover; }
+  .dcard b { font-size: 17px; }
+  .vs { font-size: 26px; font-weight: 900; color: #ff5b4a; margin: 0 14px; }
+  .dstat { font-size: 13px; color: #cfd8e3; text-align: center; margin: 6px 0; }
+  .dopts { display: flex; flex-wrap: wrap; justify-content: center; max-width: 860px; }
+  .dopt { width: 260px; min-width: 0; margin: 5px; padding: 9px 12px; text-align: left; background: rgba(20,30,60,.92); }
+  .dopt b { font-size: 17px; }
+  #cutin { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 8; pointer-events: none; display: none; overflow: hidden; }
+  #cutin.show { display: block; -webkit-animation: cin 1.3s ease-out; animation: cin 1.3s ease-out; }
+  #cutin .cbg { position: absolute; left: 0; top: 18%; right: 0; bottom: 18%; background-size: cover; background-position: center; opacity: .9; -webkit-clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); }
+  #cutin img { position: absolute; left: 50%; top: 50%; height: 60%; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); border-radius: 14px; box-shadow: 0 0 40px rgba(255,220,120,.8); }
+  #cutin .ctx { position: absolute; left: 0; right: 0; bottom: 20%; text-align: center; font-size: 42px; font-weight: 900; color: #fff; text-shadow: 0 0 12px #ff6a00, 0 3px 4px #000; }
+  #cutin .ctx small { font-size: 18px; color: #ffe08a; }
+  #cutin .ctx.goal { bottom: auto; top: 38%; font-size: 90px; color: #ffd54a; }
+  @-webkit-keyframes cin { 0% { opacity: 0; -webkit-transform: scale(1.3); } 15% { opacity: 1; -webkit-transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes cin { 0% { opacity: 0; transform: scale(1.3); } 15% { opacity: 1; transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+  #pad { position: absolute; left: 0; right: 0; bottom: 0; top: 0; pointer-events: none; display: none; z-index: 4; }
+  body.touch #pad { display: block; }
+  body.ovl #pad { display: none; }
+  body.inmatch .coins { display: none !important; }
+  body.touch #radar { top: 60px; width: 110px; height: 71px; }
+  #mKeys { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 13px; color: rgba(255,255,255,.75); z-index: 3; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  body.touch #mKeys { display: none; }
+  /* training */
+  #tArena { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .meter { position: relative; width: 560px; max-width: 86vw; height: 34px; background: rgba(0,0,0,.55); border: 2px solid #fff; border-radius: 17px; overflow: hidden; }
+  .meter .zone { position: absolute; top: 0; bottom: 0; background: rgba(76,217,100,.75); }
+  .meter .needle { position: absolute; top: -2px; bottom: -2px; width: 6px; margin-left: -3px; background: #ffd54a; box-shadow: 0 0 8px #ffd54a; }
+  .tbig { font-size: 34px; font-weight: 900; margin-top: 16px; text-shadow: 0 2px 8px #000; }
+  .tarrow { font-size: 110px; line-height: 1; color: #fff; text-shadow: 0 0 20px #4aa8ff; }
+  .tarrow.good { color: #4cd964; } .tarrow.bad { color: #ff5b4a; }
+  .tgoal { position: relative; width: 480px; max-width: 86vw; height: 160px; border: 6px solid #fff; border-bottom: none; background: repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 6px, transparent 6px 14px); }
+  .tball { position: absolute; left: 50%; bottom: -40px; font-size: 40px; margin-left: -20px; transition: all .4s ease-in; -webkit-transition: all .4s ease-in; }
+  .tball.go.l { left: 12%; bottom: 60px; } .tball.go.c { left: 50%; bottom: 80px; } .tball.go.r { left: 88%; bottom: 60px; }
+  #tTitle { font-size: 26px; font-weight: 800; } #tHelp { max-width: 640px; text-align: center; color: #cfd8e3; } #tScore { color: #ffd54a; font-size: 18px; }
+  #tBtns .btn { width: 80px; min-width: 0; font-size: 24px; }
+  body:not(.touch) #tBtns { display: none; }
+  #trInfo { max-width: 700px; text-align: center; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, auto); }
+    #sqWrap { flex-direction: column; align-items: center; }
+    .prow { width: 360px; }
+    #pmTeams, #frBody { flex-direction: column; align-items: center; } .pmvs { margin: 6px; }
+    .dopt { width: 200px; }
+  }
+  @media (max-aspect-ratio: 1/1) { .dcards { flex-direction: column; } .vs { margin: 4px; } }
+  @media (max-height: 520px) { .dhead { font-size: 18px; margin: 2px 0; } .dcard { min-width: 190px; padding: 5px 8px; } .dcard img { width: 40px; height: 40px; } .dcard b { font-size: 14px; } .dstat { font-size: 11px; margin: 2px 0; } .dopt { padding: 5px 10px; width: 180px; margin: 3px; } .dopt b { font-size: 15px; } .dopt small { display: none; } .vs { font-size: 20px; margin: 0 8px; } }
+</style>
+</head>
+<body>
+<div class="screen menu" id="home">
+  <h1>⚽ Tuyệt Chiêu <span>Sân Cỏ</span></h1>
+  <p class="sub">Ngoại hạng Anh 2026/27 · Hạng Nhất · Cúp FA. Làm HLV, mua bán cầu thủ, tung tuyệt chiêu!</p>
+  <div class="homeBtns">
+    <div class="btn" data-act="career">🏆 Sự nghiệp HLV</div>
+    <div class="btn" data-act="friendly">⚽ Giao hữu</div>
+    <div class="btn" data-act="train">🏋️ Luyện tập</div>
+    <div class="btn" data-act="help">📖 Cách chơi</div>
+    <div class="btn" data-act="settings">⚙️ Cài đặt</div>
+    <div class="btn" data-act="sound">🔊 Âm thanh</div>
+  </div>
+  <p class="sub" style="font-size:12px">Bản thử nghiệm 0.4 · tên cầu thủ theo danh sách đăng ký 2026/27, chỉ số do game ước lượng.</p>
+</div>
+
+<div class="screen menu" id="slots">
+  <h1>🏆 Sự nghiệp HLV</h1>
+  <p class="sub">Có 3 hồ sơ lưu. Game tự lưu sau mỗi tuần, mỗi trận, mỗi vụ chuyển nhượng.</p>
+  <div id="slotList"></div>
+  <div class="row"><div class="btn small" data-act="home">☰ Menu</div></div>
+</div>
+
+<div class="screen menu" id="newc">
+  <h1>Chọn đội bóng</h1>
+  <div class="row" id="ncTabs"></div>
+  <div id="ncClubs"></div>
+  <div class="row"><div class="btn small" data-act="career">↩ Quay lại</div></div>
+</div>
+
+<div class="screen menu" id="hub">
+  <div id="hubTop"></div>
+  <div class="cols">
+    <div>
+      <div class="btn card2" id="hubNext" data-act="cont"></div>
+      <div id="hubInfo" style="text-align:center;margin:6px 0"></div>
+      <div class="grid">
+        <div class="btn" data-act="squad">👕 Đội hình</div>
+        <div class="btn" data-act="tactics">📋 Chiến thuật</div>
+        <div class="btn" data-act="market">💰 Chuyển nhượng</div>
+        <div class="btn" data-act="train">🏋️ Luyện tập</div>
+        <div class="btn" data-act="tables">📊 Bảng xếp hạng</div>
+        <div class="btn" data-act="fixtures">📅 Lịch thi đấu</div>
+        <div class="btn" data-act="cup">🏆 Cúp FA</div>
+        <div class="btn" data-act="news">📰 Tin tức</div>
+        <div class="btn" data-act="finance">💷 Tài chính</div>
+        <div class="btn" data-act="honours">🥇 Danh hiệu</div>
+        <div class="btn" data-act="settings">⚙️ Cài đặt</div>
+        <div class="btn" data-act="saveQuit">💾 Lưu & thoát</div>
+      </div>
+    </div>
+    <div class="card2" id="hubTips"></div>
+  </div>
+</div>
+
+<div class="screen menu" id="prematch">
+  <h2 id="pmTitle"></h2>
+  <div id="pmTeams"></div>
+  <div id="pmTips"></div>
+  <div class="row">
+    <div class="btn" data-act="pmPlay">▶ Vào sân</div>
+    <div class="btn small" id="pmMode" data-act="pmMode"></div>
+    <div class="btn small" id="pmHalf" data-act="pmHalf"></div>
+    <div class="btn small" data-act="pmSquad">👕 Đội hình</div>
+    <div class="btn small" data-act="pmSim">⚡ Mô phỏng nhanh</div>
+  </div>
+</div>
+
+<div class="screen" id="match">
+  <canvas id="pitch"></canvas>
+  <div id="mHud"></div>
+  <div id="mPlayer"></div>
+  <div id="mMsg"></div>
+  <canvas id="radar" width="150" height="97"></canvas>
+  <div id="mKeys">Mũi tên: chạy · Z chuyền (thủ: đổi người) · X sút (thủ: xoạc) · C lừa bóng (thủ: chặn) · OK: bảng lệnh · Back: tạm dừng</div>
+  <div id="pad"></div>
+  <div id="cutin"></div>
+  <div id="mOverlay"></div>
+</div>
+
+<div class="screen menu" id="post">
+  <h1>Hết giờ!</h1>
+  <div id="postBody"></div>
+  <div class="row"><div class="btn" data-act="postNext">▶ Tiếp tục</div></div>
+</div>
+
+<div class="screen menu" id="squad">
+  <div class="row" id="sqTop"></div>
+  <div id="sqHint"></div>
+  <div id="sqWrap"><div class="plist" id="sqXI"></div><div class="plist" id="sqRest"></div></div>
+</div>
+
+<div class="screen menu" id="tactics">
+  <h1>📋 Chiến thuật</h1>
+  <div id="tacBody"></div>
+  <div class="row"><div class="btn small" data-act="squad">👕 Đội hình</div><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="market">
+  <div class="row" id="mkTop"></div>
+  <div class="row" id="mkTabs"></div>
+  <div class="plist" id="mkList"></div>
+  <div class="row"><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="tables">
+  <div class="row" id="tbTabs"></div>
+  <div class="scroll" id="tbBody"></div>
+  <div class="row"><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="fixtures">
+  <h1>📅 Lịch thi đấu</h1>
+  <div class="scroll" id="fxBody"></div>
+  <div class="row"><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="cup">
+  <h1>🏆 Cúp FA</h1>
+  <div id="cupBody"></div>
+  <div class="row"><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="news">
+  <h1>📰 Tin tức</h1>
+  <div id="newsBody"></div>
+  <div class="row"><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="finance">
+  <h1>💷 Tài chính</h1>
+  <div id="finBody"></div>
+  <div class="row">
+    <div class="btn small" data-act="finMove" data-v="5">➡ Chuyển £5M sang quỹ lương</div>
+    <div class="btn small" data-act="finMove" data-v="-5">⬅ Chuyển quỹ lương sang £5M chuyển nhượng</div>
+    <div class="btn small" data-act="hub">↩ Về</div>
+  </div>
+</div>
+
+<div class="screen menu" id="honours">
+  <h1>🥇 Danh hiệu</h1>
+  <div id="honBody"></div>
+  <div class="row"><div class="btn small" data-act="hub">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="friendly">
+  <h1>⚽ Giao hữu</h1>
+  <div id="frBody"></div>
+  <div class="row">
+    <div class="btn" data-act="frPlay">▶ Đá</div>
+    <div class="btn small" id="frHum" data-act="frHum"></div>
+    <div class="btn small" id="frMode" data-act="frMode"></div>
+    <div class="btn small" id="frHalf" data-act="frHalf"></div>
+    <div class="btn small" data-act="home">☰ Menu</div>
+  </div>
+</div>
+
+<div class="screen menu" id="train">
+  <h1>🏋️ Luyện tập</h1>
+  <p class="sub" id="trInfo"></p>
+  <div class="row" id="trDrills"></div>
+  <div class="plist" id="trList"></div>
+  <div class="row"><div class="btn small" data-act="trBack">↩ Về</div></div>
+</div>
+
+<div class="screen menu" id="arena">
+  <div id="tTitle"></div>
+  <div id="tHelp"></div>
+  <div id="tScore"></div>
+  <div id="tArena"></div>
+  <div class="row" id="tBtns">
+    <div class="btn" data-act="trKey" data-k="l">◀</div>
+    <div class="btn" data-act="trKey" data-k="u">▲</div>
+    <div class="btn" data-act="trKey" data-k="ok">OK</div>
+    <div class="btn" data-act="trKey" data-k="d">▼</div>
+    <div class="btn" data-act="trKey" data-k="r">▶</div>
+  </div>
+  <div class="row"><div class="btn small" data-act="arBack">↩ Dừng tập</div></div>
+</div>
+
+<script src="../common/mplay.js"></script>
+<script src="../common/vpad.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="sim.js"></script>
+<script src="match.js"></script>
+<script src="career.js"></script>
+<script src="train.js"></script>
+<script>if ("ontouchstart" in window && !MP.param("tv")) document.body.className += " touch";</script>
+<script src="ui.js"></script>
+</body>
+</html>

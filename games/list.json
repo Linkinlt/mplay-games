@@ -1,5 +1,6 @@
 {
   "games": [
+    {"id": "bongda", "name": "Tuyệt Chiêu Sân Cỏ", "icon": "⚽", "path": "/games/bongda/", "cover": "/games/bongda/cover.jpg", "ready": true},
     {"id": "phaothu", "name": "Biệt Đội Bùm", "icon": "💣", "path": "/games/phaothu/", "cover": "/games/phaothu/cover.jpg", "ready": true},
     {"id": "vuon", "name": "Cây và Ma", "icon": "🌻", "path": "/games/vuon/", "cover": "/games/vuon/cover.jpg", "ready": true},
     {"id": "tank", "name": "Xe tăng", "icon": "🪖", "path": "/games/tank/", "cover": "/games/tank/cover.jpg", "ready": true},
